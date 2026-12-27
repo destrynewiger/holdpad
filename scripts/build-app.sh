@@ -29,6 +29,7 @@ mkdir -p "$MACOS_DIR" "$RESOURCES_DIR"
 
 cp "$EXECUTABLE" "$MACOS_DIR/Holdpad"
 chmod +x "$MACOS_DIR/Holdpad"
+cp "$ROOT_DIR/LICENSE" "$ROOT_DIR/THIRD_PARTY_NOTICES.md" "$RESOURCES_DIR/"
 
 # Generate AppIcon.icns using Swift CLT + iconutil
 ICONSET_DIR="$(mktemp -d)/AppIcon.iconset"
