@@ -53,6 +53,7 @@ struct ShapeRecorderSheet: View {
     @ViewState private var name: String = ""
     @ViewState private var action: HoldpadAction = .media(.playPause)
     @ViewState private var recordedPoints: [Point2D] = []
+    @ViewState private var isDrawing = false
     @ViewState private var similarityWarning: String? = nil
 
     var body: some View {
@@ -95,7 +96,8 @@ struct ShapeRecorderSheet: View {
                                     let nx = min(max(value.location.x / max(1, geo.size.width), 0), 1)
                                     let ny = min(max(1.0 - (value.location.y / max(1, geo.size.height)), 0), 1)
                                     let pt = Point2D(x: nx, y: ny)
-                                    if value.translation == .zero || recordedPoints.isEmpty {
+                                    if !isDrawing || recordedPoints.isEmpty {
+                                        isDrawing = true
                                         recordedPoints = [pt]
                                         similarityWarning = nil
                                     } else if let last = recordedPoints.last, last.distance(to: pt) > 0.008 {
@@ -103,6 +105,7 @@ struct ShapeRecorderSheet: View {
                                     }
                                 }
                                 .onEnded { _ in
+                                    isDrawing = false
                                     evaluateSimilarity()
                                 }
                         )
