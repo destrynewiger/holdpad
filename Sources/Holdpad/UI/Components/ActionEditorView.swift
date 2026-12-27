@@ -5,8 +5,8 @@ import SwiftUI
 /// Interactive control that records a keyboard shortcut combo (key + modifiers).
 struct KeyShortcutRecorderView: View {
     @Binding var shortcut: KeyShortcut
-    @State private var isRecording = false
-    @State private var monitor: Any?
+    @ViewState private var isRecording = false
+    @ViewState private var monitor: Any?
 
     var body: some View {
         HStack(spacing: 8) {
@@ -74,7 +74,7 @@ struct ActionEditorView: View {
     @Binding var action: HoldpadAction
     var compact: Bool = false
 
-    @State private var availableShortcuts: [String]? = nil
+    @ViewState private var availableShortcuts: [String]? = nil
 
     private enum ActionCategory: String, CaseIterable, Identifiable {
         case none = "None"

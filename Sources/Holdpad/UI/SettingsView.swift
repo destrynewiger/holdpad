@@ -24,10 +24,10 @@ enum SettingsSection: String, CaseIterable, Identifiable {
 
 struct SettingsView: View {
     @ObservedObject var coordinator: AppCoordinator
-    @State private var selectedSection: SettingsSection = .general
-    @State private var selectedLayoutScopeID: UUID? = nil // nil = Global Layout
-    @State private var showingShapeRecorder = false
-    @State private var showingResetAlert = false
+    @ViewState private var selectedSection: SettingsSection = .general
+    @ViewState private var selectedLayoutScopeID: UUID? = nil // nil = Global Layout
+    @ViewState private var showingShapeRecorder = false
+    @ViewState private var showingResetAlert = false
 
     var body: some View {
         NavigationSplitView {

@@ -50,10 +50,10 @@ struct ShapeRecorderSheet: View {
     let onSave: (ShapeBinding) -> Void
     @Environment(\.dismiss) private var dismiss
 
-    @State private var name: String = ""
-    @State private var action: HoldpadAction = .media(.playPause)
-    @State private var recordedPoints: [Point2D] = []
-    @State private var similarityWarning: String? = nil
+    @ViewState private var name: String = ""
+    @ViewState private var action: HoldpadAction = .media(.playPause)
+    @ViewState private var recordedPoints: [Point2D] = []
+    @ViewState private var similarityWarning: String? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {

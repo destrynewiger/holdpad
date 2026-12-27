@@ -6,7 +6,7 @@ Hold the activation key (default **Right Command**) and one finger on your track
 
 - **Fully local**: zero network access, zero telemetry, zero keystroke logging.
 - **Fail-safe**: never leaves pointer input blocked if the app crashes, loses Accessibility permission, sleeps, or you release the key.
-- **SwiftPM only**: builds cleanly with just Xcode Command Line Tools (`swift build` / `swift test`) — no full Xcode installation required.
+- **SwiftPM only**: builds cleanly with just Xcode Command Line Tools (`./scripts/build-app.sh` / `./scripts/test.sh`) — no full Xcode installation required.
 - **Hardware support**: works with MacBook built-in trackpads and external Magic Trackpads (including hot-plugging). On Macs without a trackpad (e.g. a Mac mini), Holdpad stays cleanly idle until a Magic Trackpad is connected.
 
 ## Control Surface Layout
@@ -51,7 +51,7 @@ Hold the activation key (default **Right Command**) and one finger on your track
 
 ```bash
 # 1. Run unit tests (simulated touch suite)
-swift test
+./scripts/test.sh
 
 # 2. Build and ad-hoc sign dist/Holdpad.app
 ./scripts/build-app.sh
