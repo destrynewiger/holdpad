@@ -514,9 +514,10 @@ struct SettingsView: View {
 
     private var layoutScopePicker: some View {
         HStack(spacing: 8) {
-            Text("Editing Layout:")
+            Text("Layout:")
                 .font(.callout)
                 .foregroundStyle(.secondary)
+                .fixedSize()
             Picker("Layout", selection: $selectedLayoutScopeID) {
                 Text("Global Layout").tag(UUID?.none)
                 ForEach(coordinator.config.appOverrides) { override in
@@ -524,7 +525,7 @@ struct SettingsView: View {
                 }
             }
             .labelsHidden()
-            .frame(width: 190)
+            .frame(width: 140)
         }
     }
 
